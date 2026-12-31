@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobremonte — Alfajores Artesanales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #0e0e0e;
+      --bg-mid: #1c1c1c;
+      --bg-bottom: #333333;
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f5f2eb;
+      --text-muted: #c2bfb8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.15);
+      --wa-green: #25d366;
+      --wa-green-dark: #1fb858;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background-color: var(--bg-top);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      background-size: 22px 22px, 100% 100%;
+      background-attachment: fixed;
+      padding-bottom: 110px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sutil textura de grano */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    /* Aviso superior */
+    .top-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 12px 0 24px;
+    }
+
+   .logo-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: transparent;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0; /* Sacamos el padding para ganar espacio */
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: invert(1);
+      transform: scale(1.55); /* Agranda el dibujo para llenar el círculo */
+    }
+
+    .logo-fallback {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111;
+      font-weight: 600;
+    }
+
+    /* Tarjetas de producto */
+    .catalog {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card.featured {
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #141414;
+      overflow: hidden;
+    }
+
+    /* Carrusel / Slide de fotos */
+    .slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .slider-track::-webkit-scrollbar { display: none; }
+
+    .slider-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scroll-snap-align: start;
+      display: block;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 8px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slider-dot.active {
+      background: var(--gold);
+      width: 14px;
+      border-radius: 999px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(14, 14, 14, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    /* Selector de tamaño */
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .size-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .size-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Pie de tarjeta */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .price span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn.add-main {
+      background: var(--gold);
+      color: #111;
+      font-weight: 700;
+    }
+
+    .qty-val {
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .add-btn {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .add-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Barra flotante de carrito */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(140%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: #141414;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+    }
+
+    .cart-bar.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cart-info small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .cart-info strong {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .wa-btn {
+      background: var(--wa-green);
+      color: #0b1f12;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .wa-btn:hover {
+      background: var(--wa-green-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-pill">Córdoba Capital · Envíos y Retiro</div>
+      <!-- Para poner tu logo real: reemplazá la línea del span por <img src="logo.png" alt="Sobremonte" /> -->
+      <div class="logo-circle">
+        <img src="logo.png" alt="Logo Sobremonte" />
+      </div>
+      <h1>Sobremonte</h1>
+      <div class="slogan">Cordobés pero diferente</div>
+      <p class="subtitle">Alfajores artesanales bañados en chocolate. Elegí el box que más te guste y disfrutá del mejor sabor.</p>
+    </header>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="clasicos">Clásicos</button>
+      <button class="filter-btn" data-filter="especiales">Especiales</button>
+      <button class="filter-btn" data-filter="premium">Premium</button>
+      <button class="filter-btn" data-filter="degustacion">Degustación</button>
+    </div>
+
+    <main class="catalog" id="catalog"></main>
+
+    <footer>
+      <p><strong>Sobremonte Alfajores</strong> · @alfajores_sobremonte</p>
+      <p>Pedidos por WhatsApp al 351 365-2623</p>
+    </footer>
+  </div>
+
+  <!-- Barra flotante de pedido -->
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-info">
+      <small id="cartCount">0 cajas seleccionadas</small>
+      <strong id="cartTotal">$0</strong>
+    </div>
+    <button class="wa-btn" id="sendWaBtn">
+      Pedir por WhatsApp →
+    </button>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5493513652623";
+
+    // Podés reemplazar cada URL dentro de "imgs" por el nombre de tus fotos locales (ej: "clasicos-1.jpg", "clasicos-corte.jpg")
+    const PRODUCTS = [
+      {
+        id: "clasicos",
+        category: "clasicos",
+        name: "Mix Clásicos",
+        badge: "Favorito",
+        desc: "Combinación equilibrada de Clásico Negro y Clásico Blanco, rellenos de dulce de leche cubiertos con baño de chocolate.",
+        imgs: [
+          "clasicos-1.png",
+          "Clasicos-2.png"
+        ],
+        options: [
+          { size: "4 u.", label: "Caja x4 (Negro y Blanco)", price: 8000 },
+          { size: "8 u.", label: "Caja x8 (Negro y Blanco)", price: 15000 }
+        ]
+      },
+      {
+        id: "especiales",
+        category: "especiales",
+        name: "Mix Especiales",
+        badge: "Especial",
+        desc: "Nuestros sabores intensos: Alfajor con Nuez tostada tanto en las tapas como en el dulce de leche con baño de chocolate con leche y Alfajores con Pasta de Maní y doble baño de chocolate semi amargo.",
+        imgs: [
+          "Especiales-1.png",
+          "Especiales-2.png",
+	  "Especiales-3.png"
+        ],
+        options: [
+          { size: "4 u.", label: "Caja x4 (Nuez y Maní)", price: 10000 },
+          { size: "8 u.", label: "Caja x8 (Nuez y Maní)", price: 19000 }
+        ]
+      },
+      {
+        id: "premium",
+        category: "premium",
+        name: "Mix c/ Pistacho",
+        badge: "Premium",
+        desc: "Incluye el alfajor de la línea premium el cuál destaca por un relleno de pasta de pistacho con abundantes trozos de pistachos tostados",
+        imgs: [
+          "https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80"
+        ],
+        options: [
+          { size: "4 u.", label: "Caja x4 (1 Nuez · 1 Maní · 2 Pistacho)", price: 11000 },
+          { size: "8 u.", label: "Caja x8 (2 Nuez · 2 Maní · 4 Pistacho)", price: 20000 }
+        ]
+      },
+      {
+        id: "degustacion",
+        category: "degustacion",
+        featured: true,
+        name: "Mix Degustación",
+        badge: "Ideal para compartir",
+        desc: "El arsenal completo de sabores en una sola caja para que no te quedés sin probar ninguno de nuestros alfajores; Clásicos Negro y Blanco, Nuez, Maní y Pistacho.",
+        imgs: [
+          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&w=900&q=80"
+        ],
+        options: [
+          { size: "12 u.", label: "Caja x12 (3 Negro · 3 Blanco · 2 Nuez · 2 Maní · 2 Pistacho)", price: 26000 }
+        ]
+      }
+    ];
+
+    const selectedOptionIndex = {};
+    PRODUCTS.forEach(p => selectedOptionIndex[p.id] = 0);
+
+    // key: "productId__optionIndex" -> qty
+    const cart = {};
+    let currentFilter = "all";
+
+    const formatARS = (num) => "$" + num.toLocaleString("es-AR");
+
+    function renderCatalog() {
+      const catalog = document.getElementById("catalog");
+      catalog.innerHTML = "";
+
+      const list = PRODUCTS.filter(p => currentFilter === "all" || p.category === currentFilter);
+
+      list.forEach(product => {
+        const optIdx = selectedOptionIndex[product.id];
+        const opt = product.options[optIdx];
+        const cartKey = `${product.id}__${optIdx}`;
+        const qty = cart[cartKey] || 0;
+
+        const card = document.createElement("article");
+        card.className = `card ${product.featured ? "featured" : ""}`;
+
+        const sizeButtons = product.options.length > 1
+          ? `<div class="size-row">
+              ${product.options.map((o, idx) => `
+                <button class="size-btn ${idx === optIdx ? "active" : ""}"
+                  onclick="selectSize('${product.id}', ${idx})">
+                  Caja ${o.size}
+                </button>
+              `).join("")}
+            </div>`
+          : `<div class="size-row">
+              <button class="size-btn active" style="cursor:default;">Caja ${opt.size} — Mix completo</button>
+            </div>`;
+
+        const actionHtml = qty === 0
+          ? `<button class="add-btn" onclick="updateQty('${product.id}', ${optIdx}, 1)">+ Agregar</button>`
+          : `<div class="qty-control">
+               <button class="qty-btn" onclick="updateQty('${product.id}', ${optIdx}, -1)">−</button>
+               <span class="qty-val">${qty}</span>
+               <button class="qty-btn add-main" onclick="updateQty('${product.id}', ${optIdx}, 1)">+</button>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <div class="slider-track" id="slider-${product.id}" onscroll="syncDots('${product.id}', this)">
+              ${product.imgs.map((src, i) => `
+                <img src="${src}" alt="${product.name} ${i + 1}" loading="lazy" />
+              `).join("")}
+            </div>
+            ${product.imgs.length > 1 ? `
+              <div class="slider-dots" id="dots-${product.id}">
+                ${product.imgs.map((_, i) => `
+                  <button class="slider-dot ${i === 0 ? "active" : ""}" onclick="goToSlide('${product.id}', ${i})" aria-label="Foto ${i + 1}"></button>
+                `).join("")}
+              </div>
+            ` : ""}
+            <span class="badge">${product.badge}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${product.name}</h2>
+            <p class="card-desc">${product.desc}</p>
+            ${sizeButtons}
+            <div class="card-footer">
+              <div class="price">
+                ${formatARS(opt.price)}
+                <span>${opt.label}</span>
+              </div>
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+
+        catalog.appendChild(card);
+      });
+    }
+
+    function goToSlide(id, idx) {
+      const track = document.getElementById(`slider-${id}`);
+      if (track) track.scrollTo({ left: track.clientWidth * idx, behavior: "smooth" });
+    }
+
+    function syncDots(id, track) {
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      const dots = document.querySelectorAll(`#dots-${id} .slider-dot`);
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    function selectSize(productId, idx) {
+      selectedOptionIndex[productId] = idx;
+      renderCatalog();
+    }
+
+    function updateQty(productId, optIdx, delta) {
+      const key = `${productId}__${optIdx}`;
+      const next = (cart[key] || 0) + delta;
+      if (next <= 0) {
+        delete cart[key];
+      } else {
+        cart[key] = next;
+      }
+      renderCatalog();
+      updateCartBar();
+    }
+
+    function updateCartBar() {
+      const bar = document.getElementById("cartBar");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+
+      let totalItems = 0;
+      let totalPrice = 0;
+
+      Object.entries(cart).forEach(([key, qty]) => {
+        const [pid, idx] = key.split("__");
+        const prod = PRODUCTS.find(p => p.id === pid);
+        const opt = prod.options[Number(idx)];
+        totalItems += qty;
+        totalPrice += opt.price * qty;
+      });
+
+      if (totalItems > 0) {
+        countEl.textContent = totalItems === 1 ? "1 caja seleccionada" : `${totalItems} cajas seleccionadas`;
+        totalEl.textContent = formatARS(totalPrice);
+        bar.classList.add("visible");
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("sendWaBtn").addEventListener("click", () => {
+      let lines = ["Hola *Sobremonte*! Quiero hacer el siguiente pedido:", ""];
+      let total = 0;
+
+      Object.entries(cart).forEach(([key, qty]) => {
+        const [pid, idx] = key.split("__");
+        const prod = PRODUCTS.find(p => p.id === pid);
+        const opt = prod.options[Number(idx)];
+        const subtotal = opt.price * qty;
+        total += subtotal;
+        lines.push(`• ${qty}x ${prod.name} (${opt.size}) — ${formatARS(subtotal)}`);
+      });
+
+      lines.push("");
+      lines.push(`*Total: ${formatARS(total)}*`);
+      lines.push("¿Cómo coordinamos el envío o retiro?");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    });
+
+    renderCatalog();
+  </script>
+</body>
+</html>
